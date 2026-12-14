@@ -33,8 +33,8 @@ def accepts(n: NFA, w: str) -> bool:
     for c in w:
         current = frozenset(
             q for (p, label, q) in n.transitions if p in current and _reads(label, c)
-        )
-    return not current.isdisjoint(n.accepting)
+        ) # q target if p source in the initial NFA and if the label reads c
+    return not current.isdisjoint(n.accepting) # should have non empty intersection
 
 
 def shift(n: NFA, k: int) -> NFA:
